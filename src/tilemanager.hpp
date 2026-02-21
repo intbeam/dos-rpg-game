@@ -28,7 +28,7 @@ public:
     void generate_tiles(int numtiles);
     void draw_tiles(Quadrant *quadrant, rect coords, int destination_x, int destination_y);
     void invalidate(rect rect);
-    void repaint(Quadrant *quadrant, Viewport view, int destination_x, int destination_y);
+    void repaint(Quadrant *quadrant, Viewport view);
 };
 
 

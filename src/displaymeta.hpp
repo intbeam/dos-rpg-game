@@ -12,10 +12,10 @@ struct rect
 {
     int left;
     int top;
-    int right;
-    int bottom;
+    int width;
+    int height;
 
-    rect displace(Vector2d vec);
+    static rect absolute(int left, int top, int right, int bottom);
 
 };
 

@@ -1,14 +1,7 @@
 #include "displaymeta.hpp"
 
-rect rect::displace(Vector2d vec)
+rect rect::absolute(int left, int top, int right, int bottom)
 {
-    rect ret = 
-    { 
-        this->left + vec.x,
-        this->top += vec.y,
-        this->right += vec.x,
-        this->bottom += vec.y
-    };
-    return  ret;
-
+    rect res = { left, top, right - left, bottom - top};
+    return res;
 }

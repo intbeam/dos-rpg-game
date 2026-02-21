@@ -50,8 +50,10 @@ int main(int argc, char** argv)
 
     vp.view_coords.left = 0;
     vp.view_coords.top = 0;
-    vp.view_coords.right = 320;
-    vp.view_coords.bottom = 200;
+    vp.view_coords.width = 320 - 40;
+    vp.view_coords.height = 200 - 20;
+    vp.screen_offset.x = 40;
+    vp.screen_offset.y = 20;
     Vector2d playerpos = Vector2d(20, 20);
     
 
@@ -67,7 +69,7 @@ int main(int argc, char** argv)
 
     tilemanager->generate_tiles(5);
 
-    themap = new Map(1, 1, 32, 32, mloader);
+    themap = new Map(1, 1, 128, 128, mloader);
 
     cq = themap->load_quadrant(0, 0);
 
@@ -76,10 +78,11 @@ int main(int argc, char** argv)
 
     Player player(playerpos, sprite);
 
-    tilemanager->draw_tiles(cq, vp.view_coords, 0, 0);    
+    //tilemanager->draw_tiles(cq, vp.view_coords, 0, 0);    
 
-    rect screenrect = { 0, 0, 320, 200 };
-    
+    rect screenrect = { 0, 0, 320 - 40, 200 - 20 };
+    int movespeed = 2;
+    tilemanager->invalidate(vp.view_coords);
 
     while(true)
     {        
@@ -89,44 +92,57 @@ int main(int argc, char** argv)
 
         display_adapter.begin_frame();
 
-        if(input_manager.get_state(default_map.map_virtual_key(Player_Move_East)).is_pressed())
+        if(input_manager.get_state(default_map.map_virtual_key(Player_Move_East)).is_held())
         {
-            player.add_direction(Vector2d(1, 0));
+            //player.add_direction(Vector2d(movespeed, 0));
+            vp.view_coords.left++;
+            tilemanager->invalidate(screenrect);
         }
         else if(input_manager.get_state(default_map.map_virtual_key(Player_Move_East)).is_released())
         {
-            player.add_direction(Vector2d(-1, 0));
+            //player.add_direction(Vector2d(-movespeed, 0));
         }
 
-        if(input_manager.get_state(default_map.map_virtual_key(Player_Move_West)).is_pressed())
+        if(input_manager.get_state(default_map.map_virtual_key(Player_Move_West)).is_held())
         {
-            player.add_direction(Vector2d(-1, 0));
+            //player.add_direction(Vector2d(-movespeed, 0));
+            vp.view_coords.left--;
+            tilemanager->invalidate(screenrect);
         }
         else if(input_manager.get_state(default_map.map_virtual_key(Player_Move_West)).is_released())
         {
-            player.add_direction(Vector2d(1, 0));
+            //player.add_direction(Vector2d(movespeed, 0));
         }
 
         if(input_manager.get_state(default_map.map_virtual_key(Player_Move_South)).is_pressed())
         {
-            player.add_direction(Vector2d(0, 1));
+            player.add_direction(Vector2d(0, movespeed));
         }
         else if(input_manager.get_state(default_map.map_virtual_key(Player_Move_South)).is_released())
         {
-            player.add_direction(Vector2d(0, -1));
+            player.add_direction(Vector2d(0, -movespeed));
         }
 
         if(input_manager.get_state(default_map.map_virtual_key(Player_Move_North)).is_pressed())
         {
-            player.add_direction(Vector2d(0, -1));
+            player.add_direction(Vector2d(0, -movespeed));
         }
         else if(input_manager.get_state(default_map.map_virtual_key(Player_Move_North)).is_released())
         {
-            player.add_direction(Vector2d(0, 1));
+            player.add_direction(Vector2d(0, movespeed));
         }
 
+        /*vp.view_coords.left =
+            (player.location.x + vp.view_coords.width / 2 - 8) ;
+        vp.view_coords.top =
+            (player.location.y + vp.view_coords.height / 2 - 8);*/
+        
+        if(vp.view_coords.left < 0)
+            vp.view_coords.left = 0;
+        if(vp.view_coords.top < 0)
+            vp.view_coords.top = 0;
 
-        tilemanager->repaint(cq, vp, 0, 0);        
+        tilemanager->repaint(cq, vp);        
 
         player.draw(rasterizer, vp);
         

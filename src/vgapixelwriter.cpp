@@ -33,7 +33,7 @@ void VgaPixelWriter::write_pixeldata(int x_origin, int y_origin, const pixel_pac
     int current_op;
     int pixels_written;
     int vga_index;    
-    int line_pixels = 0;    
+    int line_pixels = 0;
 
     packetsptr = (pixel_packet *)operations;    
 

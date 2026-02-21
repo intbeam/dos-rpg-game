@@ -7,6 +7,7 @@ class Viewport
 {
 public:
     rect view_coords;
+    Vector2d screen_offset;
 };
 
 #endif

@@ -61,8 +61,8 @@ MapElement *Quadrant::get_element_at(int x, int y)
 
 void RandomMapLoader::load(int x, int y, Quadrant *quadrant)
 {
-    quadrant->width = 32;
-    quadrant->height = 32;
+    quadrant->width = 128;
+    quadrant->height = 128;
 
     int xx, c = quadrant->width * quadrant->height;
 
@@ -71,7 +71,7 @@ void RandomMapLoader::load(int x, int y, Quadrant *quadrant)
 
     for(xx = 0; xx < c; xx++)
     {
-        dptr[xx].set_data(rand() % 5);
+        dptr[xx].set_data((xx % quadrant->width) % 5);
     }
 
     quadrant->set_data(data);
